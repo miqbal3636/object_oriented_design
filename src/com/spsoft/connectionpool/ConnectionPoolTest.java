@@ -12,8 +12,8 @@ public class ConnectionPoolTest {
     String password = System.getenv("password");
     int poolSize = 100;
 
-    ConnectionPool connectionPool = new ConnectionPoolUsingList(driverClassName, url, user, password, poolSize);
-    //ConnectionPool connectionPool = new ConnectionPoolUsingBlockingQueue(driverClassName, url, user, password, poolSize);
+    //ConnectionPool connectionPool = new ConnectionPoolUsingList(driverClassName, url, user, password, poolSize);
+    ConnectionPool connectionPool = new ConnectionPoolUsingBlockingQueue(driverClassName, url, user, password, poolSize);
 
     public void executeQueries(){
         try (ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor()){
@@ -27,7 +27,7 @@ public class ConnectionPoolTest {
         // Get a connection from the pool
         Connection connection = null;
         try {
-            connection = connectionPool.getConnection(100);
+            connection = connectionPool.getConnection(500);
 
             Statement statement = connection.createStatement();
 
